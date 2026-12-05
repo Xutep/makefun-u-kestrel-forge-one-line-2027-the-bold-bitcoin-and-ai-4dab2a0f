@@ -21,6 +21,9 @@ def main() -> None:
     text = PREDICTION.strip()
     assert 1 <= len(text) <= 180, f"entry must be 1-180 chars, got {len(text)}"
     assert text.strip(), "entry must not be only whitespace"
+    # The brief requires the line to name Bitcoin, AI and 2027 together.
+    for term in ("Bitcoin", "AI", "2027"):
+        assert term in text, f"entry must name {term}"
     out_dir = "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
